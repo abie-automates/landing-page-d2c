@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audience Engine Starter | Magnor Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d12;
+    --paper: #faf9f7;
+    --accent: #c8432b;
+    --accent-light: #f4ded9;
+    --mid: #3a3a4a;
+    --muted: #7a7a8a;
+    --border: #e2e0dc;
+    --card: #ffffff;
+    --highlight: #fffbe6;
+    --green: #1a7a4c;
+    --green-light: #e0f5eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250, 249, 247, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  nav .cta-nav {
+    background: var(--ink); color: var(--paper);
+    padding: 0.55rem 1.4rem; border-radius: 6px; text-decoration: none;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  nav .cta-nav:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 10rem 2rem 5rem;
+    max-width: 820px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero .tag {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-light);
+    padding: 0.35rem 1rem; border-radius: 100px;
+    margin-bottom: 1.8rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800; line-height: 1.18;
+    color: var(--ink); margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero .sub {
+    font-size: 1.12rem; color: var(--mid); max-width: 640px; margin: 0 auto 1.8rem;
+    line-height: 1.75;
+  }
+  .hero .guarantee-line {
+    display: inline-block;
+    font-size: 0.92rem; font-weight: 700; color: var(--green);
+    background: var(--green-light);
+    padding: 0.5rem 1.4rem; border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+  .hero .cta-main {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    padding: 1rem 2.4rem; border-radius: 8px;
+    font-size: 1.05rem; font-weight: 700; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 12px rgba(200, 67, 43, 0.25);
+  }
+  .hero .cta-main:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(200, 67, 43, 0.35); }
+  .hero .cta-note { font-size: 0.82rem; color: var(--muted); margin-top: 0.8rem; }
+
+  /* ─── PROOF BAR ─── */
+  .proof-bar {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    max-width: 780px; margin: 0 auto;
+  }
+  .proof-bar .stat { text-align: center; }
+  .proof-bar .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--accent);
+    display: block;
+  }
+  .proof-bar .label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* ─── SECTIONS ─── */
+  section { max-width: 780px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+  }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  section h2 em { font-style: italic; color: var(--accent); }
+  section p { color: var(--mid); margin-bottom: 1.2rem; font-size: 1.02rem; }
+
+  /* ─── VALUE ANCHOR ─── */
+  .value-section { border-bottom: 1px solid var(--border); }
+  .value-anchor {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 2rem 2.2rem; margin-top: 1.5rem;
+  }
+  .value-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .value-row:last-child { border-bottom: none; }
+  .value-row .item { color: var(--mid); }
+  .value-row .worth { color: var(--muted); font-size: 0.88rem; text-decoration: line-through; }
+  .value-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 0 0.5rem; margin-top: 0.5rem;
+    border-top: 2px solid var(--ink);
+  }
+  .value-total .item { font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+  .value-total .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 800; color: var(--accent);
+  }
+
+  /* ─── PROBLEM ─── */
+  .problem-section { border-bottom: 1px solid var(--border); }
+  .problem-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+  .problem-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.6rem 1.8rem; display: flex; gap: 1rem; align-items: flex-start;
+    transition: box-shadow 0.25s;
+  }
+  .problem-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .problem-icon {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 8px;
+    background: var(--accent-light); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 700;
+  }
+  .problem-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--ink); }
+  .problem-card p { font-size: 0.88rem; margin: 0; color: var(--muted); line-height: 1.55; }
+
+  /* ─── DELIVERABLES ─── */
+  .deliverables-section { border-bottom: 1px solid var(--border); }
+  .deliverable-block {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 2rem 2.2rem; margin-bottom: 1.2rem;
+    position: relative; overflow: hidden;
+  }
+  .deliverable-block::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--accent); border-radius: 4px 0 0 4px;
+  }
+  .deliverable-block .d-header {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem;
+  }
+  .deliverable-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--ink);
+  }
+  .deliverable-block .d-badge {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--green); background: var(--green-light);
+    padding: 0.2rem 0.7rem; border-radius: 100px;
+  }
+  .deliverable-block ul { list-style: none; padding: 0; }
+  .deliverable-block li {
+    padding: 0.35rem 0; font-size: 0.92rem; color: var(--mid);
+    display: flex; align-items: baseline; gap: 0.6rem;
+  }
+  .deliverable-block li::before { content: '\2192'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  /* ─── CASE STUDY ─── */
+  .case-study-section { border-bottom: 1px solid var(--border); }
+  .case-card {
+    background: var(--ink); color: var(--paper); border-radius: 14px;
+    padding: 3rem; margin-top: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .case-card::after {
+    content: '\201C'; position: absolute; right: 2rem; top: -0.5rem;
+    font-family: 'Playfair Display', serif; font-size: 12rem;
+    color: rgba(255,255,255,0.04); pointer-events: none;
+  }
+  .case-card .case-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.2rem; display: block;
+  }
+  .case-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: #fff;
+  }
+  .case-card p { color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .case-metrics { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+  .case-metrics .metric span:first-child {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--accent);
+  }
+  .case-metrics .metric span:last-child { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+  /* ─── TIMELINE ─── */
+  .how-section { border-bottom: 1px solid var(--border); }
+  .timeline { margin-top: 2rem; position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--border);
+  }
+  .timeline-step { position: relative; margin-bottom: 2rem; }
+  .timeline-step::before {
+    content: ''; position: absolute; left: -2.5rem; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--paper); border: 3px solid var(--accent);
+  }
+  .timeline-step .day {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.25rem;
+  }
+  .timeline-step h4 { font-size: 1.02rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+  .timeline-step p { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.6; }
+
+  /* ─── GUARANTEE ─── */
+  .guarantee-section { border-bottom: 1px solid var(--border); }
+  .guarantee-box {
+    background: var(--highlight); border: 2px solid #e8d44d; border-radius: 12px;
+    padding: 2.5rem; margin-top: 1.5rem; text-align: center;
+  }
+  .guarantee-box .shield { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .guarantee-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--ink);
+  }
+  .guarantee-box p { font-size: 0.95rem; color: var(--mid); max-width: 540px; margin: 0 auto; }
+
+  /* ─── PRICING ─── */
+  .pricing-section { text-align: center; }
+  .price-card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 16px;
+    padding: 3rem 2.5rem; margin-top: 2rem;
+    display: inline-block; text-align: center; max-width: 500px; width: 100%;
+    transition: border-color 0.3s;
+  }
+  .price-card:hover { border-color: var(--accent); }
+  .price-card .price-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem; display: block;
+  }
+  .price-card .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 800; color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .price-card .price-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .price-card .price-context {
+    font-size: 0.82rem; color: var(--green); background: var(--green-light);
+    display: inline-block; padding: 0.3rem 0.9rem; border-radius: 100px;
+    font-weight: 600; margin-bottom: 2rem;
+  }
+  .price-card ul { list-style: none; padding: 0; text-align: left; margin-bottom: 2rem; }
+  .price-card li {
+    padding: 0.55rem 0; font-size: 0.92rem; color: var(--mid);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .price-card li:last-child { border-bottom: none; }
+  .price-card li .check { color: var(--accent); font-weight: 700; font-size: 1rem; }
+  .price-card .cta-price {
+    display: block; width: 100%;
+    background: var(--accent); color: #fff;
+    padding: 1rem; border-radius: 8px; border: none;
+    font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none; text-align: center;
+  }
+  .price-card .cta-price:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(200, 67, 43, 0.35); }
+
+  /* ─── FAQ ─── */
+  .faq-section { border-bottom: 1px solid var(--border); }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 1.4rem 0; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    font-weight: 700; font-size: 1rem; color: var(--ink);
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); font-weight: 400; }
+  .faq-a { font-size: 0.92rem; color: var(--muted); margin-top: 0.7rem; line-height: 1.7; display: none; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-q::after { content: '\2212'; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    max-width: 780px; margin: 0 auto;
+  }
+  footer p { font-size: 0.82rem; color: var(--muted); }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 8rem 1.4rem 3rem; }
+    section { padding: 3.5rem 1.4rem; }
+    .proof-bar { gap: 1.8rem; padding: 2rem 1.4rem; }
+    .case-card { padding: 2rem; }
+    .case-metrics { gap: 1.5rem; }
+    .price-card { padding: 2rem 1.5rem; }
+    .value-row { flex-direction: column; gap: 0.15rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Magnor Partners</a>
+  <a href="#pricing" class="cta-nav">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="tag">For DTC Pet Brands Doing $500K–$10M</span>
+  <h1>Stop Paying $50–$80 Per Customer. We Launch a Creator in Your Niche Who Educates Your Audience and Drives Them to Buy From You — <em>in 14 Days. Or You Don't Pay.</em></h1>
+  <p class="sub">Without touching your brand page, we build a dedicated creator account — 30 produced videos, educational content that builds trust, and automated DM-to-email capture plugged into your CRM. You get a whole new acquisition channel. We run it. You just get customers.</p>
+  <span class="guarantee-line">&#x1f6e1; Guaranteed to capture leads in 30 days — or full refund and you keep everything.</span><br>
+  <a href="#pricing" class="cta-main">See How It Works &rarr;</a>
+  <p class="cta-note">$997 one-time &middot; 30 done-for-you videos &middot; Separate account &middot; Plugs into your CRM</p>
+</div>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="stat"><span class="num">2,500+</span><span class="label">Leads Captured</span></div>
+  <div class="stat"><span class="num">24K+</span><span class="label">Followers Built</span></div>
+  <div class="stat"><span class="num">14</span><span class="label">Days to Deploy</span></div>
+  <div class="stat"><span class="num">$997</span><span class="label">Flat Investment</span></div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="section-label">The Problem</div>
+  <h2>You're spending more to acquire each customer. And organic isn't <em>converting.</em></h2>
+  <p>Your CAC keeps climbing on Meta and Google. Your brand page posts get likes but not sales. And hiring influencers is expensive, unpredictable, and never feels like your brand. You need a new channel — one you own, that educates and converts, without the ad spend.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-icon">1</div>
+      <div>
+        <h4>Rising acquisition costs</h4>
+        <p>You're paying $50–$80+ per customer on paid ads, and it's going up every quarter. Your margins are getting squeezed and you can't scale profitably on ads alone.</p>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">2</div>
+      <div>
+        <h4>Organic views don't turn into revenue</h4>
+        <p>Even when content performs, there's no system converting viewers into email subscribers or buyers. Views don't pay bills — leads and sales do.</p>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">3</div>
+      <div>
+        <h4>Influencers are a gamble</h4>
+        <p>You've paid creators who didn't convert, or agencies who locked you into 3-month contracts and delivered generic content. High cost, slow ramp, uncertain results — and you never own the audience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section class="value-section">
+  <div class="section-label">What You're Getting</div>
+  <h2>$7,750+ worth of assets. Yours for <em>$997.</em></h2>
+  <p>Everything included in the Audience Engine Starter — a complete creator account built, loaded with content, and wired to capture leads. Deployed in 14 days.</p>
+
+  <div class="value-anchor">
+    <div class="value-row"><span class="item">30 short-form videos (scripted, produced, captioned)</span><span class="worth">$4,500 value</span></div>
+    <div class="value-row"><span class="item">Custom expert creator (name, voice, visual identity, positioning)</span><span class="worth">$1,000 value</span></div>
+    <div class="value-row"><span class="item">Manychat lead-capture automation (DM sequences + triggers)</span><span class="worth">$1,200 value</span></div>
+    <div class="value-row"><span class="item">Opt-in landing page (connected to your email/SMS platform)</span><span class="worth">$500 value</span></div>
+    <div class="value-row"><span class="item">30-day content calendar with posting times &amp; hashtags</span><span class="worth">$300 value</span></div>
+    <div class="value-row"><span class="item">45-minute delivery &amp; strategy walkthrough call</span><span class="worth">$250 value</span></div>
+    <div class="value-total">
+      <span class="item">Your investment</span>
+      <span class="price">$997</span>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES DETAIL -->
+<section class="deliverables-section">
+  <div class="section-label">The System</div>
+  <h2>Not just videos. A whole new <em>acquisition channel</em> you don't have to manage.</h2>
+
+  <div class="deliverable-block">
+    <div class="d-header">
+      <h3>Custom Expert Creator</h3>
+      <span class="d-badge">Separate account &middot; Your niche</span>
+    </div>
+    <ul>
+      <li>A dedicated creator account built around your niche — not on your brand page</li>
+      <li>Unique character concept with name, backstory, personality, and visual identity</li>
+      <li>Education-led content strategy: teaches your audience, builds trust, drives them to buy from you</li>
+      <li>Platform-optimized profile setup (bio, highlights, link structure pointing to your brand)</li>
+    </ul>
+  </div>
+
+  <div class="deliverable-block">
+    <div class="d-header">
+      <h3>30 Produced Short-Form Videos</h3>
+      <span class="d-badge">Full month of content</span>
+    </div>
+    <ul>
+      <li>Scripted, filmed, edited, and captioned — ready to post the day you receive them</li>
+      <li>Educational and trust-building content optimized for Reels, TikTok, or Shorts</li>
+      <li>Mixed formats: how-to guides, myth-busting, product education, trending formats, community-building</li>
+      <li>Every video engineered with a hook, core message, and CTA that feeds the lead-capture system</li>
+    </ul>
+  </div>
+
+  <div class="deliverable-block">
+    <div class="d-header">
+      <h3>Automated Lead-Capture System</h3>
+      <span class="d-badge">Plugs into your CRM</span>
+    </div>
+    <ul>
+      <li>Manychat automation: comment keyword triggers + DM sequences that capture leads</li>
+      <li>Automated lead magnet delivery via DM</li>
+      <li>Opt-in landing page connected to your email or SMS platform (Klaviyo, Mailchimp, etc.)</li>
+      <li>End-to-end tested and documented — switch it on and it works</li>
+    </ul>
+  </div>
+
+  <div class="deliverable-block">
+    <div class="d-header">
+      <h3>Strategy &amp; Operations</h3>
+      <span class="d-badge">Plug &amp; play</span>
+    </div>
+    <ul>
+      <li>30-day content calendar with exact posting dates, optimal times, and hashtag clusters</li>
+      <li>CTA framework: what to say in each video to drive automation triggers</li>
+      <li>45-minute delivery call walking through every asset and the strategy behind it</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="case-study-section">
+  <div class="section-label">Proof</div>
+  <h2>We didn't just theorize this. We built it, grew it, and <em>sold it.</em></h2>
+  <p>We used this exact system to launch an expert creator in the pet niche from scratch, grow it into a community with thousands of direct contacts, and sell the entire asset to a DTC brand as a ready-made acquisition channel.</p>
+
+  <div class="case-card">
+    <span class="case-label">Case Study: Pet Uncle</span>
+    <h3>From zero to a sellable acquisition channel</h3>
+    <p>We created an expert creator from scratch — a separate account, education-led content strategy, Manychat lead capture, and email list. Grew it into an engaged community. The entire asset — account, audience, automation, and contact list — was acquired by a DTC pet brand as a turnkey marketing engine.</p>
+    <div class="case-metrics">
+      <div class="metric"><span>24,000+</span><span>Followers</span></div>
+      <div class="metric"><span>2,500+</span><span>Email Contacts</span></div>
+      <div class="metric"><span>500+</span><span>WhatsApp Community</span></div>
+      <div class="metric"><span>Acquired</span><span>by justrussel.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="how-section">
+  <div class="section-label">Process</div>
+  <h2>14 days. Four phases. Everything done for you.</h2>
+
+  <div class="timeline">
+    <div class="timeline-step">
+      <div class="day">Days 1–2</div>
+      <h4>Discovery</h4>
+      <p>Brand intake questionnaire + 30-minute strategy call. We learn your products, audience, competitors, and content gaps to build the right creator for your niche.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="day">Days 3–4</div>
+      <h4>Creator &amp; Strategy</h4>
+      <p>We design your custom expert creator — name, voice, visual identity, education angle — and get your approval. Then we script all 30 videos with hooks, messages, and CTAs mapped to the automation.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="day">Days 5–10</div>
+      <h4>Production &amp; Systems</h4>
+      <p>All 30 videos filmed, edited, captioned, and optimized. Simultaneously, we build and test the Manychat flows, landing page, and CRM integration.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="day">Days 11–14</div>
+      <h4>QA, Packaging &amp; Handoff</h4>
+      <p>Every automation tested end-to-end. Creator account set up. Content calendar finalized. Everything delivered on a 45-minute walkthrough call. You're ready to go live immediately.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section">
+  <div class="section-label">Zero Risk</div>
+  <h2>If it doesn't generate leads, you don't pay. And you <em>keep everything.</em></h2>
+
+  <div class="guarantee-box">
+    <span class="shield">&#x1f6e1;</span>
+    <h3>30-Day Performance Guarantee</h3>
+    <p>Post at least 10 of the 30 videos and keep the automation active. If the system doesn't capture its first leads within 30 days, we refund 100% of your $997 — and you keep every video, the creator, and the entire automation system. We take on all the risk because we know it works.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label">Investment</div>
+  <h2>Less than what most brands spend on <em>3 videos</em> from a freelancer.</h2>
+
+  <div class="price-card">
+    <span class="price-label">Audience Engine Starter</span>
+    <div class="price">$997</div>
+    <p class="price-sub">One-time investment &middot; Delivered in 14 days</p>
+    <span class="price-context">$7,750+ in value &mdash; yours for $997</span>
+    <ul>
+      <li><span class="check">&check;</span> Custom expert creator (separate account, your niche)</li>
+      <li><span class="check">&check;</span> 30 produced short-form videos</li>
+      <li><span class="check">&check;</span> Manychat lead-capture automation</li>
+      <li><span class="check">&check;</span> Opt-in landing page (plugged into your CRM)</li>
+      <li><span class="check">&check;</span> 30-day content calendar &amp; CTA framework</li>
+      <li><span class="check">&check;</span> 45-minute delivery &amp; strategy call</li>
+      <li><span class="check">&check;</span> 30-day performance guarantee (keep everything if we miss)</li>
+    </ul>
+    <a href="#" class="cta-price">Book Your Audience Engine &rarr;</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-label">Questions</div>
+  <h2>Common questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">Who is this for?</div>
+    <div class="faq-a">DTC pet brands doing $500K–$10M in revenue who want a new organic acquisition channel without adding headcount or relying entirely on paid ads.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Does this go on our brand's Instagram?</div>
+    <div class="faq-a">No — that's the whole point. We create a separate creator account in your niche that educates your target audience and funnels them to your brand. Your main brand page stays untouched. Think of it as adding a new marketing channel, not changing your existing one.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">30 videos for $997 — how is that possible?</div>
+    <div class="faq-a">We've built a production system that creates high-quality short-form content extremely efficiently. But the $997 isn't really for the videos — it's for a complete acquisition channel that happens to include 30 videos. We price it aggressively because once you see leads flowing into your CRM from organic content, you'll want us to keep running it.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Do I need to appear on camera?</div>
+    <div class="faq-a">No. We create a custom expert creator — a dedicated character — that represents your niche without requiring anyone on your team to be on camera.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What happens after the 30 videos run out?</div>
+    <div class="faq-a">You'll have everything you need to understand what works. Most clients move into our monthly retainer where we produce 40–80 new videos per month, manage daily posting, and continuously optimize the lead-capture system. But there's zero obligation — the Starter stands on its own.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">How is this different from hiring an influencer or agency?</div>
+    <div class="faq-a">An influencer rents you their audience — you pay per post, you don't own anything, and they might not convert. An agency locks you into months before you see results. We build you a creator you own permanently, produce 30 videos, and wire up lead capture — in 14 days, for $997, with a performance guarantee. If it doesn't generate leads, you don't pay.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What platforms do the videos work on?</div>
+    <div class="faq-a">Instagram Reels, TikTok, and YouTube Shorts. We optimize format, aspect ratio, and caption style for whichever platform is your priority. Most clients start with Instagram and repurpose across all three.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">How does this plug into our CRM?</div>
+    <div class="faq-a">The Manychat automation captures email addresses and phone numbers via DM, then feeds them directly into your existing platform — Klaviyo, Mailchimp, HubSpot, whatever you use. We set up and test the integration during the build so it's working on day one.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What's the guarantee exactly?</div>
+    <div class="faq-a">Post at least 10 of the 30 videos within 30 days of delivery and keep the Manychat automation active. If the system doesn't generate its first captured leads, we refund your full $997 — and you keep every asset we built. No fine print, no hassle.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <a href="https://magnorpartners.com">Magnor Partners</a>. All rights reserved.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      document.querySelectorAll('.faq-item').forEach(i => { if (i !== item) i.classList.remove('open'); });
+      item.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .proof-bar').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
